@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "grpc-proj/gen/authpb;authpb";
+
+import "google/protobuf/timestamp.proto";
+
+service AuthService {
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc StreamUsers(stream CreateUserRequest) returns (stream CreateUserResponse);
+}
+
+message CreateUserRequest {
+  string name = 1; // номера полей при сериализации
+  oneof login {
+    string email = 2;
+    string phone = 3;
+  }
+  string password = 4;
+}
+
+message User {
+  string id = 1;
+  string name = 2;
+  oneof login {
+    string email = 3;
+    string phone = 4;
+  }
+  string password = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message CreateUserResponse {
+  User user = 1;
+}
